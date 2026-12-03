@@ -35,19 +35,9 @@ namespace ClashofClans.Protocol.Messages.Client.Security
 
 		public override async void ProcessAsync()
 		{
-			if (FingerprintSha == Resources.Fingerprint.Sha)
+			await new ServerHelloMessage(Device)
 			{
-				await new ServerHelloMessage(Device)
-				{
-				}.SendAsync();
-			}
-			else
-			{
-				await new LoginFailedMessage(Device)
-				{
-					ErrorCode = 8
-				}.SendAsync();
-			}
+			}.SendAsync();
 		}
 	}
 }
