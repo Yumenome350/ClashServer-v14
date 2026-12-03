@@ -33,6 +33,7 @@ namespace ClashofClans.Core
 		public void Initialize()
 		{
 			if (File.Exists("config.json"))
+			{
 				try
 				{
 					Configuration config = JsonConvert.DeserializeObject<Configuration>(File.ReadAllText("config.json"));
@@ -52,26 +53,20 @@ namespace ClashofClans.Core
 				catch (Exception)
 				{
 					Console.WriteLine("Couldn't load configuration.");
-					Console.ReadKey(true);
-					Environment.Exit(0);
 				}
-			else
-				try
-				{
-					Save();
+			}
 
-					Console.ForegroundColor = ConsoleColor.DarkGreen;
-					Console.WriteLine("Server configuration has been created.\nNow update the config.json for your needs.");
-					Console.ReadKey();
-					Environment.Exit(0);
-				}
-				catch (Exception)
-				{
-					Console.ForegroundColor = ConsoleColor.DarkRed;
-					Console.WriteLine("Couldn't create config file.");
-					Console.ReadKey();
-					Environment.Exit(0);
-				}
+			MySqlDatabase = Environment.GetEnvironmentVariable("mysql_database") ?? MySqlDatabase;
+			MySqlPassword = Environment.GetEnvironmentVariable("mysql_password") ?? MySqlPassword;
+			MySqlServer = Environment.GetEnvironmentVariable("mysql_server") ?? MySqlServer;
+			MySqlUserId = Environment.GetEnvironmentVariable("mysql_user") ?? MySqlUserId;
+			EncryptionKey = Environment.GetEnvironmentVariable("encryption_key") ?? EncryptionKey;
+			EncryptionNonce = Environment.GetEnvironmentVariable("encryption_nonce") ?? EncryptionNonce;
+			ServerEnvironment = Environment.GetEnvironmentVariable("environment") ?? ServerEnvironment;
+			UpdateUrl = Environment.GetEnvironmentVariable("update_url") ?? UpdateUrl;
+
+			if (int.TryParse(Environment.GetEnvironmentVariable("server_port"), out int port))
+				ServerPort = port;
 		}
 
 		public void Save()
