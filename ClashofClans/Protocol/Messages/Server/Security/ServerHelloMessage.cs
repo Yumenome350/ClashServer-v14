@@ -1,4 +1,4 @@
-using System;
+using System.Text;
 
 using ClashofClans.Logic;
 
@@ -13,12 +13,9 @@ namespace ClashofClans.Protocol.Messages.Server.Security
 
 		public override void EncodeAsync()
 		{
-			Writer.WriteInt(24);
-			Random rnd = new Random();
-			for (byte i = 0; i < 24; i++)
-			{
-				Writer.WriteByte((byte)rnd.Next(0, 255));
-			}
+			byte[] nonce = Encoding.UTF8.GetBytes(Resources.Configuration.EncryptionNonce);
+			Writer.WriteInt(nonce.Length);
+			Writer.WriteBytes(nonce);
 		}
 	}
 }
