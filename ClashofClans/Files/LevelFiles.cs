@@ -22,10 +22,10 @@ namespace ClashofClans.Files
 		{
 			if (Directory.Exists("GameAssets/level"))
 			{
-				if (File.Exists("GameAssets/starting_home.json"))
+				if (File.Exists("GameAssets/level/starting_home.json"))
 				{
 					JsonDataMaxHome = File.ReadAllText("GameAssets/level/townhall14.json", Encoding.UTF8);
-					JsonDataStartingHome = File.ReadAllText("GameAssets/starting_home.json", Encoding.UTF8);
+					JsonDataStartingHome = File.ReadAllText("GameAssets/level/starting_home.json", Encoding.UTF8);
 					JsonDataEpicJungle = File.ReadAllText("GameAssets/level/challenge_epic_jungle.json", Encoding.UTF8);
 					JsonDataChallengeJulyQualifier = File.ReadAllText("GameAssets/level/challenge_july_qualifier_2021.json", Encoding.UTF8);
 
