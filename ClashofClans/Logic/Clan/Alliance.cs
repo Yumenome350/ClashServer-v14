@@ -218,11 +218,11 @@ namespace ClashofClans.Logic.Clan
 				Stream.Add(entry);
 			}
 
-			foreach (AllianceMember member in Members.Where(m => m.IsOnline).ToList())
+			foreach (AllianceMember member in Members.ToList())
 			{
 				Player player = await member.GetPlayerAsync(true);
 
-				if (player != null)
+				if (player?.Device != null && player.Device.IsConnected)
 					await new AllianceStreamEntryMessage(player.Device)
 					{
 						Entry = entry
